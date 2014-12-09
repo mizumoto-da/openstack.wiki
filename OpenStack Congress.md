@@ -1,6 +1,8 @@
 python congressclientとポリシーサービス
 ======================
 
+> [OpenStack Advent Calendar](http://www.adventar.org/calendars/569) 2014/12/10 分です。
+
 Congress クライアントの利用とポリシーサービス
 ---------------
 こちらのページに示した手順でCongressを含めたOpenStack環境が構成されました。今回はポリシーサービスを利用するためのPythonベースのCongressクライアントのインストールを行い、コマンドの幾つかを実行します。  
