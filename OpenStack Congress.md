@@ -127,6 +127,6 @@ $ openstack congress datasource row list neutron security_groups
     
 * [詳解VMware NSX ネットワーク仮想化の基礎と応用](http://www.amazon.co.jp/dp/4844337114)     
 
-![詳解VMware NSX ネットワーク仮想化の基礎と応用](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx-bookss.jpg)    
+[![詳解VMware NSX ネットワーク仮想化の基礎と応用](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx-bookss.jpg)](http://www.amazon.co.jp/dp/4844337114)       
 
 [http://www.amazon.co.jp/dp/4844337114](http://www.amazon.co.jp/dp/4844337114)
