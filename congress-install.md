@@ -14,7 +14,22 @@ Congress クライアントの利用とポリシーサービス
 インストールはこれで終わりです。実際にはCongressクライアントも含んだpython-openstackclientがインストールされたことになります。
 
 
-### ブロックレベル ###
+### データソースの確認 ###
+ポリシー定義の元となるデータソースは、各OpenStackのコンポーネントに対応したドライバにより抽象化されアクセスできるようになっています。データソースの一覧を確認します。
+
+    $ openstack congress datasource list
++------------+----------+---------+------+--------+
+| id         | owner_id | enabled | type | config |
++------------+----------+---------+------+--------+
+| ceilometer | d6cage   | True    | None | None   |
+| glancev2   | d6cage   | True    | None | None   |
+| nova       | d6cage   | True    | None | None   |
+| keystone   | d6cage   | True    | None | None   |
+| cinder     | d6cage   | True    | None | None   |
+| swift      | d6cage   | True    | None | None   |
+| neutron    | d6cage   | True    | None | None   |
++------------+----------+---------+------+--------+
+
     function f () {
         alert(0);  /* 先頭に4文字のスペース、
                       もしくはタブを挿入します */
