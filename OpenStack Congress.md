@@ -115,6 +115,12 @@ $ openstack congress datasource row list neutron security_groups
 
 次回はこうしたデータソースを用いてポリシー定義を行ってみようと思っています。
 
+    
+    
+    
 ***
+    
+    
 
-ところで、OpenStackの専門書といってもよい書籍が最近発売されました。[こちら](https://github.com/mizumoto-da/openstack/wiki/Home--(Neutron,-Congress)#neutron)にも書きましたがOpenStackやNeutronについてかなり詳しく書いてますので、最新のネットワーク技術やクラウドアーキテクチャを詳しく知りたい方は是非ご一読ください。
+
+ところで、OpenStackの専門書といってもよい書籍が最近発売されました。[こちら](https://github.com/mizumoto-da/openstack/wiki/Home--(Neutron,-Congress)#neutron)にも書きましたがOpenStackやNeutronについてかなり詳しく書いてますので、最新のネットワーク技術やクラウドアーキテクチャを詳しく知りたい方は是非ご一読ください。[詳解VMware NSX ネットワーク仮想化の基礎と応用 ![詳解VMware NSX](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx/bookss.jpg)](Link: http://www.amazon.co.jp/dp/4844337114)
