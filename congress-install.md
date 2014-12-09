@@ -8,7 +8,8 @@ Congress クライアントの利用とポリシーサービス
 ------
 ### クライアントのインストール ###
 
-```sudo apt-get install python-pip
+```
+sudo apt-get install python-pip
   
 sudo pip install python-congressclient
 ```
@@ -19,7 +20,8 @@ sudo pip install python-congressclient
 ### データソースの確認 ###
 ポリシー定義の元となるデータソースは、各OpenStackのコンポーネントに対応したドライバにより抽象化されアクセスできるようになっています。データソースの一覧を確認します。
 
-```$ openstack congress datasource list
+```
+$ openstack congress datasource list
 +------------+----------+---------+------+--------+
 | id         | owner_id | enabled | type | config |
 +------------+----------+---------+------+--------+
