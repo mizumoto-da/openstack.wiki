@@ -35,6 +35,35 @@ $ openstack congress datasource list
 +------------+----------+---------+------+--------+
 ```
 
+ここでは、OpenStackの代表的なデータソースとしてNovaやNeutron、KeyStoneがCongressのデータソースとして統合化されていることが確認されます。これはCongressプロジェクトのさまざまなコントリビュータにより実現されています。上記以外のデータソースについてもドライバを開発、追加すれば対応できることになります。[プロジェクトのページ](https://github.com/stackforge/congress/blob/master/doc/source/cloudservices.rst#5-writing-a-datasource-driver)にドライバの記述方法が公開されていますので、今後もさまざまなソースが増えていきそうですね。
+
+
+Congressクライアントで対応可能なコマンドは以下の通りです(出力は簡略化)。
+
+```
+$ openstack --help
+Command-line interface to the OpenStack APIs
+
+Commands:
+
+  congress datasource list  List Datasources.
+  congress datasource row list  List datasource rows.
+  congress datasource schema show  Show schema for datasource.
+  congress datasource status list  List status for datasource.
+  congress datasource table list  List datasource tables.
+  congress datasource table schema show  Show schema for datasource table.
+  congress policy list  List Policy.
+  congress policy row list  List policy rows.
+  congress policy rule create  Create a policy rule.
+  congress policy rule delete  Delete a policy rule.
+  congress policy rule list  List policy rules.
+  congress policy rule show  Show a policy rule.
+  congress policy simulate  Show the result of simulation.
+  congress policy table list  List policy tables.
+```
+
+
+
     function f () {
         alert(0);  /* 先頭に4文字のスペース、
                       もしくはタブを挿入します */
