@@ -7,7 +7,7 @@ Congress クライアントの利用とポリシーサービス
 使い方
 ------
 ### クライアントのインストール ###
-`sudo apt-get install python-pip  
+`sudo apt-get install python-pip    
 sudo pip install python-congressclient`
 
 ここで
