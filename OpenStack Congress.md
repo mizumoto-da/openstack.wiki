@@ -123,7 +123,7 @@ $ openstack congress datasource row list neutron security_groups
     
     
     
-ところで、OpenStackの専門書といってもよい書籍が最近発売されました。[こちら](https://github.com/mizumoto-da/openstack/wiki/Home--(Neutron,-Congress)#neutron)にも書きましたがOpenStackやNeutronについてかなり詳しく書いてますので、最新のネットワーク技術やクラウドアーキテクチャを詳しく知りたい方は是非ご一読ください。    
+ところで、OpenStackの専門書といってもよい書籍が最近発売されました。[こちら](https://github.com/mizumoto-da/openstack/wiki/Home#neutron)にも書きましたがOpenStackやNeutronについてかなり詳しく書いてますので、最新のネットワーク技術やクラウドアーキテクチャを詳しく知りたい方は是非ご一読ください。    
     
 * [詳解VMware NSX ネットワーク仮想化の基礎と応用](http://www.amazon.co.jp/dp/4844337114)     
 
