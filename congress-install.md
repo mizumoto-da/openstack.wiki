@@ -2,13 +2,13 @@ Congress クライアントの利用とポリシーサービス
 ======================
 こちらのページに示した手順でCongressを含めたOpenStack環境が構成されました。今回はポリシーサービスを利用するためのPythonベースのCongressクライアントのインストールを行い、コマンドの幾つかを実行します。  
  
-段落を分けるには、[空行](http://example.com/) を入れます。
+
  
 使い方
 ------
 ### クライアントのインストール ###
-`sudo apt-get install python-pip`
-`sudo pip install python-congressclient`
+`sudo apt-get install python-pip  
+sudo pip install python-congressclient`
 
 ここで
  
