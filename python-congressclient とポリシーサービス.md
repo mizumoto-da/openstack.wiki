@@ -4,7 +4,7 @@ Congress クライアントの利用とポリシーサービス
  
 
  
-使い方
+Congressの使い方
 ------
 ### クライアントのインストール ###
 
@@ -37,7 +37,8 @@ $ openstack congress datasource list
 
 ここでは、OpenStackの代表的なデータソースとしてNovaやNeutron、KeyStoneがCongressのデータソースとして統合化されていることが確認されます。これはCongressプロジェクトのさまざまなコントリビュータにより実現されています。上記以外のデータソースについてもドライバを開発、追加すれば対応できることになります。[プロジェクトのページ](https://github.com/stackforge/congress/blob/master/doc/source/cloudservices.rst#5-writing-a-datasource-driver)にドライバの記述方法が公開されていますので、今後もさまざまなソースが増えていきそうですね。
 
-
+python-congressclient とCongressのデータソース
+-------
 Congressクライアントで対応可能なコマンドは以下の通りです(出力は簡略化)。
 
 ```
