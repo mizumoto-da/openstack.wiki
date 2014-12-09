@@ -7,12 +7,13 @@ Congress クライアントの利用とポリシーサービス
 使い方
 ------
 ### クライアントのインストール ###
-`sudo apt-get install python-pip  
+`sudo apt-get install python-pip` 
   
-sudo pip install python-congressclient`
+`sudo pip install python-congressclient`
+  
+インストールはこれで終わりです。実際にはCongressクライアントも含んだpython-openstackclientがインストールされたことになります。
 
-ここで
- 
+
 ### ブロックレベル ###
     function f () {
         alert(0);  /* 先頭に4文字のスペース、
