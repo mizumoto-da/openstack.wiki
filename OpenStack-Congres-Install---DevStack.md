@@ -77,4 +77,4 @@ Policyメニューの表示とCongress
 ------------
 DashboardにログインするとPolicyメニューが追加されています。[次回はCongressのクライアントの利用手順](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congress)を示します。
 
-[![](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboards.jpg)](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboard.jpg) 
+[![](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboards.png)](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboard.png) 
