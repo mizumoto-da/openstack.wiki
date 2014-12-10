@@ -28,4 +28,4 @@ VMware NSXと銘打ってますので基本的には製品の解説本ですが�
 
 Congress
 ----
-Congressのインストール手順は[こちら](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congres-Install---DevStack)
+Congressのインストール手順は[こちら](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congress-Install---DevStack)
