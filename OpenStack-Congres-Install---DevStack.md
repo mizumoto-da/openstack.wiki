@@ -79,4 +79,3 @@ DashboardにログインするとPolicyメニューが追加されています�
 
 [![](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboards.png)](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboard.png) 
 
-[![](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx-bookS.jpg)](http://www.amazon.co.jp/dp/4844337114)   
