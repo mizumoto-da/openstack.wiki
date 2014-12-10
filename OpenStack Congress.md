@@ -115,6 +115,8 @@ $ openstack congress datasource row list neutron security_groups
 
 次回はこうしたデータソースを用いてポリシー定義を行ってみようと思っています。
 
+[![](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboard-policydetails.png)](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboard-policydetail.png)
+
     
     
     
