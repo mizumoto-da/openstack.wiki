@@ -24,7 +24,7 @@ VMware NSXと銘打ってますので基本的には製品の解説本ですが�
 - Open vSwitchの運用、トラブル対応例
 - vSphere ESXiドライバ（vCDriver）、VSANなど
 
-![](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx-bookS.jpg)    
+[![](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx-bookS.jpg)](http://www.amazon.co.jp/dp/4844337114)    
 
 Congress
 ----
