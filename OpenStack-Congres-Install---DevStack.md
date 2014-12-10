@@ -75,4 +75,6 @@ This is your host ip: 10.127.1.16
 
 Policyメニューの表示とCongress
 ------------
-DashboardにログインするとPolicyメニューが追加されています。次回はCongressのクライアントの利用手順を示します。
+DashboardにログインするとPolicyメニューが追加されています。[次回はCongressのクライアントの利用手順](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congress)を示します。
+
+[![](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboards.jpg)](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboard.jpg) 
