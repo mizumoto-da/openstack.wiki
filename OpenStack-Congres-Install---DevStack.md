@@ -78,3 +78,5 @@ Policyメニューの表示とCongress
 DashboardにログインするとPolicyメニューが追加されています。[次回はCongressのクライアントの利用手順](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congress)を示します。
 
 [![](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboards.png)](https://github.com/mizumoto-da/openstack/wiki/images/congress-dashboard.png) 
+
+[![](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx-bookS.jpg)](http://www.amazon.co.jp/dp/4844337114)   
