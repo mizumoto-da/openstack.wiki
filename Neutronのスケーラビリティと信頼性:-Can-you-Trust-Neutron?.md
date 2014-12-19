@@ -14,7 +14,6 @@ https://www.openstack.org/vote-paris/Presentation/can-you-trust-neutron-a-tour-o
 
 HavanaからJunoへの変化を見るために、テスト用のシングル構成のOpenStack環境を準備して、インスタンスのブート時の条件を変えてL2エージェントとDHCPエージェントの性能を測定するという方法を取っています。
 
-
 具体的には処理の待ち時間、インタフェースが統合ブリッジに接続するまでの時間と、インタフェースがUpになりVIFがnovaにアタッチされpingの疎通が図れるまでの時間で確認しています。
 
 例えばDHCPエージェントはdnsmasqの設定に合わせて配信を行うという動作になっていますが、インスタンスように新しいインタフェースが追加されるタイミングで、新しいエントリがdnsmasqのリース情報ファイルに書き込まれるまでの時間や、DHCPリースを行ってpingが通過するまでの時間を示しています。
@@ -23,6 +22,7 @@ time to allocate network (t_allocate_net)
 
 下記以降のグラフでは赤がHavana、青がJunoを示しています。
 
+[![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-t_up.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 100VMを起動するような場合には、Havana、Junoでは10インタフェースぐらいまでは問題無いですが、より集約度をあげてそれ以上に増加すると割合的により高い負荷が伸びていってしまってます。これに対してJunoではまっすぐに比例する直線的な傾向を示しています。
 
@@ -30,14 +30,22 @@ time to allocate network (t_allocate_net)
 また、信頼性に関してはML2がHavanaに追加された時点ではDBロックの問題があった(https://bugs.launchpad.net/neutron/+bug/1283522 DB lock timeout errors with parallel operations)ためで、特定のリクエスト条件でこれが発生してしまいます。
 
 
-    > 2014-02-21 16:30:01.884 12480 TRACE neutron.openstack.common.rpc.amqp OperationalError: (OperationalError) 
-    > (1205, 'Lock wait timeout exceeded; try restarting transaction') 
-    > 'UPDATE ipavailabilityranges SET first_ip=%s WHERE ipavailabilityranges.allocation_pool_id = %s AND ipavailabilityranges.first_ip = %s AND ipavailabilityranges.last_ip = %s' ('10.100.0.3', '78167ef8-03ff-4808-8e5f-fabe7f8b44d9', '10.100.0.2', '10.100.0.14')
+    2014-02-21 16:30:01.884 12480 TRACE neutron.openstack.common.rpc.amqp OperationalError: (OperationalError) 
+    (1205, 'Lock wait timeout exceeded; try restarting transaction') 
+    'UPDATE ipavailabilityranges SET first_ip=%s WHERE ipavailabilityranges.allocation_pool_id = %s AND ipavailabilityranges.first_ip = %s AND ipavailabilityranges.last_ip = %s' ('10.100.0.3', '78167ef8-03ff-4808-8e5f-fabe7f8b44d9', '10.100.0.2', '10.100.0.14')
 
+原因はこれだけではないですが、実はHavana以前ではインスタンスのブート失敗率が結構高かったという結果が如実に表れてます。
+
+[![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-vmfailure.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 これ以外にもnovaでインスタンスをブートするときにネットワークが接続される前に次のシーケンスに移ってインスタンスがアクティブになってしまう、という問題がありました。そうするとインスタンスのDHCPクライアントが再取得を行わず外部ネットワークからインスタンスに接続ができないケースがでてきてしまいます。NovaとNeutron間のイベントレポーティングに問題があったことを挙げています。これはオペレーションステータスを示すバックエンドの仕組みがなかったということがあります。
 
+
+
 これに対してNeutronのバックエンドからポートがアクティブかどうかのステータスを元にインスタンスのVIFがネットワークに接続されたことをnovaに通知し、比較すると非常に良くなったということですね。インスタンスがアクティブになる=ネットワークも接続可能となりました。関連パラメータはnova.conf 内の vif_plugging_timeout、vif_plugging_is_fatal のパラメータで調整できます。
+
+こうした理由で、t_activeとt_pingについてはHavanaとJuno間でほとんど差がない（少し遅くなっている）傾向にあるようです。
+[![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-t_active_ping.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 同じようにFloating IPについてもL3エージェントに通知して有効化した時にサーバに通知を返すと言った仕組みが組み込まれました。
 確かに経験上インスタンスにFloating IPを割り当ててもNova上の情報がアップデートされていないケースはよくあった気がします。Up/Downのステータスが適切に管理されるようになりました。
@@ -55,3 +63,5 @@ time to allocate network (t_allocate_net)
 ネットワークが有効にならなければインスタンスも利用できないわけでNovaからみるとこれまで色々とやり玉に挙がることも多かったNeutronがらみの処理の遅延や失敗などの問題について、解消されるケースが増えてきたと思います。
 
 Folsomはまだ動力としてはペダルを漕いでいる状態だったが、Grizzlyでエンジンを、Havanaで３輪の自動車、Icehouse徐々に車として走り出せるようになってきて、Junoはトヨタカムリぐらいの信頼性（スピードとか見た目のカッコよさを追求しなければ）というぐらいに到達した、ということですね。
+
+[![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-progress.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
