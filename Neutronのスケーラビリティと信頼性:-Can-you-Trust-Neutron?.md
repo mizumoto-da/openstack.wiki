@@ -1,0 +1,55 @@
+Havanaというと最終リリースの2014.2.4も含めてもうすでに今年の9月でEOL(End of Life - https://wiki.openstack.org/wiki/Releases)を迎えてしまっています。つい1年ちょっと前にGrizzlyやFolsomを触っていたかと思うと月日の経つのは早い、特にオープンソースのコミュニティの時間の速度はあっという間だなと思います。実際のシステムを導入したり運用する上ではコミュニティのペースにサイクルを合わせて考える必要を強く感じますね。
+
+このあいだのParis SummitでNeutronのJunoの前後含めここ2年ほどの変化についてのセッションがありましたのでここで紹介したいと思います。
+
+
+***
+
+### Can you trust Neutron?
+_A tour of scalability and reliability improvements from Havana to Juno Salvatore Orlando (@taturiello) Aaron Rosen (@aaronorosen)_
+
+https://www.openstack.org/vote-paris/Presentation/can-you-trust-neutron-a-tour-of-scalability-and-reliability-improvements-from-havana-to-juno
+
+***
+
+HavanaからJunoへの変化を見るために、テスト用のシングル構成のOpenStack環境を準備して、インスタンスのブート時の条件を変えてL2エージェントとDHCPエージェントの性能を測定するという方法を取っています。
+
+
+具体的には処理の待ち時間、インタフェースが統合ブリッジに接続するまでの時間と、インタフェースがUpになりVIFがnovaにアタッチされpingの疎通が図れるまでの時間で確認しています。
+
+例えばDHCPエージェントはdnsmasqの設定に合わせて配信を行うという動作になっていますが、インスタンスように新しいインタフェースが追加されるタイミングで、新しいエントリがdnsmasqのリース情報ファイルに書き込まれるまでの時間や、DHCPリースを行ってpingが通過するまでの時間を示しています。
+
+time to allocate network (t_allocate_net)
+
+下記以降のグラフでは赤がHavana、青がJunoを示しています。
+
+
+100VMを起動するような場合には、Havana、Junoでは10インタフェースぐらいまでは問題無いですが、より集約度をあげてそれ以上に増加すると割合的により高い負荷が伸びていってしまってます。これに対してJunoではまっすぐに比例する直線的な傾向を示しています。
+
+
+また、信頼性に関してはML2がHavanaに追加された時点ではDBロックの問題があった(https://bugs.launchpad.net/neutron/+bug/1283522 DB lock timeout errors with parallel operations)ためで、特定のリクエスト条件でこれが発生してしまいます。
+
+—
+2014-02-21 16:30:01.884 12480 TRACE neutron.openstack.common.rpc.amqp OperationalError: (OperationalError) (1205, 'Lock wait timeout exceeded; try restarting transaction') 'UPDATE ipavailabilityranges SET first_ip=%s WHERE ipavailabilityranges.allocation_pool_id = %s AND ipavailabilityranges.first_ip = %s AND ipavailabilityranges.last_ip = %s' ('10.100.0.3', '78167ef8-03ff-4808-8e5f-fabe7f8b44d9', '10.100.0.2', '10.100.0.14')
+—
+
+これ以外にもnovaでインスタンスをブートするときにネットワークが接続される前に次のシーケンスに移ってインスタンスがアクティブになってしまう、という問題がありました。そうするとインスタンスのDHCPクライアントが再取得を行わず外部ネットワークからインスタンスに接続ができないケースがでてきてしまいます。NovaとNeutron間のイベントレポーティングに問題があったことを挙げています。これはオペレーションステータスを示すバックエンドの仕組みがなかったということがあります。
+
+これに対してNeutronのバックエンドからポートがアクティブかどうかのステータスを元にインスタンスのVIFがネットワークに接続されたことをnovaに通知し、比較すると非常に良くなったということですね。インスタンスがアクティブになる=ネットワークも接続可能となりました。関連パラメータはnova.conf 内の vif_plugging_timeout、vif_plugging_is_fatal のパラメータで調整できます。
+
+同じようにFloating IPについてもL3エージェントに通知して有効化した時にサーバに通知を返すと言った仕組みが組み込まれました。
+確かに経験上インスタンスにFloating IPを割り当ててもNova上の情報がアップデートされていないケースはよくあった気がします。Up/Downのステータスが適切に管理されるようになりました。
+
+
+### 今後のNeutronのスケーラビリティと信頼性の改善
+
+運用上はハイパーバイザー間のネットワークやプラグインに特定の問題、さらには管理や運用も絡んでくるので個別のコンポーネントや主要コンポーネント間のやりとりひとつとっても課題は尽きないですね。その他REST APIやメッセージキューのワーカーを複数化したり、IPAMモジュールのIPアドレスのリサイクル化を進めたりトランザクション中の不要なロッククエリを取り除いたりといったエンハンスも行われていきます。
+
+興味深い内容としては、L2 OVSエージェントは定期的に統合ブリッジに接続したVIFの情報を取得するのですが、現在のライブラリはovs-vsctlなどのovsコマンドを利用する形式になっています。外部にコントローラや一元的な管理機構を搭載したようなハイエンドのNeutronプラグインではOVSDBのチャネルを利用して外部から直接スイッチのOVSDBを操作する方法が一般的です。これに少し近い形でローカルのOVSエージェントがOVSDBに直接アクセスモニターを使って取得するように改善(おそらく https://blueprints.launchpad.net/neutron/+spec/vsctl-to-ovsdb )されていくことになりそうです。Neutronが扱うインスタンスのNICは信頼性向上のためにはモニタリングと冗長性の仕組みが改善されていく必要がありますので、スケーラブルな監視が搭載されていくのは望ましい方向性ですね。例えばML2プラグインでもOVSDBにpollingしながらネットワーク情報を取得していくようになればOpenStack全体の安定性に貢献できそうです。
+
+
+### まとめ
+
+ネットワークが有効にならなければインスタンスも利用できないわけでNovaからみるとこれまで色々とやり玉に挙がることも多かったNeutronがらみの処理の遅延や失敗などの問題について、解消されるケースが増えてきたと思います。
+
+Folsomはまだ動力としてはペダルを漕いでいる状態だったが、Grizzlyでエンジンを、Havanaで３輪の自動車、Icehouse徐々に車として走り出せるようになってきて、Junoはトヨタカムリぐらいの信頼性（スピードとか見た目のカッコよさを追求しなければ）というぐらいに到達した、ということですね。
