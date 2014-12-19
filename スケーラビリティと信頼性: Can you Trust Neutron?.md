@@ -36,7 +36,7 @@ HavanaからJunoへの変化を見るために、テスト用のシングル構�
 * _t_upの違い_
 [![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-t_up.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
-100VMを起動するような場合には、Havana、Junoでは10インタフェースぐらいまでは問題無いですが、より集約度をあげてそれ以上に増加すると割合的により高い負荷が伸びていってしまってます。これに対してJunoではまっすぐに比例する直線的な傾向を示しています。t_allocate_netについてもJunoでかなり安定感が増しています（元の[スライド](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)または[セッション](https://www.openstack.org/summit/openstack-paris-summit-2014/session-videos/presentation/can-you-trust-neutron-a-tour-of-scalability-and-reliability-improvements-from-havana-to-juno)を参照ください）。
+Havana、Junoでは10インスタンス/ポートぐらいまでは問題無いですが、より集約度をあげてそれ以上に増加すると割合的により高い負荷が伸びていってしまってます。100VMを起動するような場合にはえらいことになりそうですね。これに対してJunoではまっすぐに比例する直線的な傾向を示しています。t_allocate_netについてもJunoでかなり安定感が増しています（元の[スライド](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)または[セッション](https://www.openstack.org/summit/openstack-paris-summit-2014/session-videos/presentation/can-you-trust-neutron-a-tour-of-scalability-and-reliability-improvements-from-havana-to-juno)を参照ください）。
 
 
 また、信頼性に関してはML2がHavanaに追加された時点ではDBロックの問題があった(https://bugs.launchpad.net/neutron/+bug/1283522 DB lock timeout errors with parallel operations)ためで、特定のリクエスト条件でこれが発生してしまいます。
