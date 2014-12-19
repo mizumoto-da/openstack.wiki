@@ -30,9 +30,9 @@ time to allocate network (t_allocate_net)
 また、信頼性に関してはML2がHavanaに追加された時点ではDBロックの問題があった(https://bugs.launchpad.net/neutron/+bug/1283522 DB lock timeout errors with parallel operations)ためで、特定のリクエスト条件でこれが発生してしまいます。
 
 
-> 2014-02-21 16:30:01.884 12480 TRACE neutron.openstack.common.rpc.amqp OperationalError: (OperationalError) 
-> (1205, 'Lock wait timeout exceeded; try restarting transaction') 
-> 'UPDATE ipavailabilityranges SET first_ip=%s WHERE ipavailabilityranges.allocation_pool_id = %s AND ipavailabilityranges.first_ip = %s AND ipavailabilityranges.last_ip = %s' ('10.100.0.3', '78167ef8-03ff-4808-8e5f-fabe7f8b44d9', '10.100.0.2', '10.100.0.14')
+    > 2014-02-21 16:30:01.884 12480 TRACE neutron.openstack.common.rpc.amqp OperationalError: (OperationalError) 
+    > (1205, 'Lock wait timeout exceeded; try restarting transaction') 
+    > 'UPDATE ipavailabilityranges SET first_ip=%s WHERE ipavailabilityranges.allocation_pool_id = %s AND ipavailabilityranges.first_ip = %s AND ipavailabilityranges.last_ip = %s' ('10.100.0.3', '78167ef8-03ff-4808-8e5f-fabe7f8b44d9', '10.100.0.2', '10.100.0.14')
 
 
 これ以外にもnovaでインスタンスをブートするときにネットワークが接続される前に次のシーケンスに移ってインスタンスがアクティブになってしまう、という問題がありました。そうするとインスタンスのDHCPクライアントが再取得を行わず外部ネットワークからインスタンスに接続ができないケースがでてきてしまいます。NovaとNeutron間のイベントレポーティングに問題があったことを挙げています。これはオペレーションステータスを示すバックエンドの仕組みがなかったということがあります。
