@@ -1,6 +1,6 @@
 Havanaというと最終リリースの2014.2.4も含めてもうすでに今年の9月でEOL(End of Life - https://wiki.openstack.org/wiki/Releases )を迎えてしまっています。つい1年ちょっと前にGrizzlyやFolsomを触っていたかと思うと月日の経つのは早い、特にオープンソースのコミュニティの時間の速度はあっという間だなと思います。実際のシステムを導入したり運用する上ではコミュニティのペースにサイクルを合わせて考える必要を強く感じますね。
 
-> [OpenStack Advent Calendar（2枚目）](http://www.adventar.org/calendars/602) 2014/12/19 分、私です。
+> _[OpenStack Advent Calendar（2枚目）](http://www.adventar.org/calendars/602) 2014/12/19 分です（[12/10分はこちら](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congress)）。_
 
 
 このあいだのParis SummitでNeutronのJunoの前後含めここ2年ほどの変化についての興味深いセッションがありましたのでここで紹介したいと思います。
@@ -14,7 +14,7 @@ _A tour of scalability and reliability improvements from Havana to Juno Salvator
 https://www.openstack.org/summit/openstack-paris-summit-2014/session-videos/presentation/can-you-trust-neutron-a-tour-of-scalability-and-reliability-improvements-from-havana-to-juno
 ***
 
-HavanaからJunoへの変化を見るために、テスト用のシングル構成のOpenStack環境を準備して、インスタンスのブート時の条件を変えてL2エージェントの性能を測定するという方法を取っています。この約1年間に1672回のコミットと、147,765行の追加（と70127の削除）がなされていますので、その結果スケーラビリティと信頼性がどうなったか数値化してみたということですね。
+HavanaからJunoへの変化を見るために、テスト用のシングル構成のOpenStack環境を準備して、インスタンスのブート時の条件を変えてL2エージェントの性能を測定するという方法を取っています。この約1年間に1672回のコミットと、147,765行の追加（と70127行の削除）がなされていますので、その結果スケーラビリティと信頼性がどうなったか数値化してみたということですね。
 
 具体的には1〜20サーバを作成して、L2エージェント処理の待ち時間、インタフェースが統合ブリッジに接続するまでの時間と、インタフェースがUpになりVIFがnovaにアタッチされpingの疎通が図れるまでの時間などでインスタンスとポートという観点で確認しています。
 
@@ -26,7 +26,6 @@ HavanaからJunoへの変化を見るために、テスト用のシングル構�
 - t_allocate_net - インスタンス用のネットワークが設定されるまで
 
 **ポート（VIFがplugged状態になった時点を開始時間）**
-- t_proc - エージェントが処理を開始するまで
 - t_up - ポートが接続されるまで
 - t_dhcp - ポート用にDHCPが追加されるまで
 
@@ -66,7 +65,7 @@ Junoがリリースされた今となっては、裏を返して信頼性が高�
 [![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-t_active_ping.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 同じようにFloating IPについてもL3エージェントに通知して有効化した時にサーバに通知を返すと言った仕組みが組み込まれました。
-確かに経験上インスタンスにFloating IPを割り当ててもNova上の情報がアップデートされていないケースはよくあった気がします。Up/Downのステータスが適切に管理されるようになりました。
+確かに経験上インスタンスにFloating IPを割り当ててもNova上の情報がアップデートされていないケースはよくあった気がします。Up/Downのステータスが適切に管理されるようになりました。ovs−monitorも定期的な動作から変更を検知して処理を行うようにしたりといった改善もあります。
 
 
 ### 今後のNeutronのスケーラビリティと信頼性の改善
@@ -76,7 +75,7 @@ Junoがリリースされた今となっては、裏を返して信頼性が高�
 
 興味深い内容としては、L2 OVSエージェントは定期的に統合ブリッジに接続したVIFの情報を取得するのですが、現在のライブラリはovs-vsctlなどのovsコマンドを利用する形式になっています。外部にコントローラや一元的な管理機構を搭載したようなハイエンドのNeutronプラグインではOVSDBのチャネルを利用して外部から直接スイッチのOVSDBを操作する方法が一般的です。
 
-これに少し近い形でローカルのOVSエージェントがOVSDBに直接アクセスモニターを使って取得するように改善(おそらく https://blueprints.launchpad.net/neutron/+spec/vsctl-to-ovsdb )されていくことになりそうです。
+これに少し近い形でローカルのOVSエージェントがOVSDBを直接取得するように改善(おそらく https://blueprints.launchpad.net/neutron/+spec/vsctl-to-ovsdb )されていくことになりそうです。
 
 Neutronが扱うインスタンスのNICは信頼性向上のためにはモニタリングと冗長性の仕組みが改善されていく必要がありますので、スケーラブルな監視が搭載されていくのは望ましい方向性ですね。例えばML2プラグインでもOVSDBにpollingしながらネットワーク情報を取得していくようになればOpenStack全体の安定性に貢献できそうです。
 
