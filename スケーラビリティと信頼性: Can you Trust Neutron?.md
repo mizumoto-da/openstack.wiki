@@ -48,7 +48,7 @@ Havana、Junoでは10インスタンス/ポートぐらいまでは問題無い�
 
 原因はこれだけではないですが、実はHavana以前ではインスタンスのブート失敗率が結構高かったという結果が如実に表れてます。
 
-* _スケーラビリティと信頼性の一例を示す結果_
+* _インスタンスのブート失敗率 - スケーラビリティと信頼性の一例を示す結果_
 [![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-vmfailure.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 Junoがリリースされた今となっては、裏を返して信頼性が高まったといえるでしょうか。
@@ -86,6 +86,7 @@ Neutronが扱うインスタンスのNICは信頼性向上のためにはモニ�
 
 Folsomはまだ動力としてはペダルを漕いでいる状態だったが、Grizzlyでエンジンを、Havanaで３輪の自動車、Icehouse徐々に車として走り出せるようになってきて、Junoはトヨタカムリぐらいの信頼性（スピードとか見た目のカッコよさを追求しなければ）というぐらいに到達した、ということですね。
 
+* _Analysing progress_
 [![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-progress.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 
