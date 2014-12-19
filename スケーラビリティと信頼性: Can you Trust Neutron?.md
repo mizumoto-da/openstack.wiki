@@ -1,6 +1,9 @@
 Havanaというと最終リリースの2014.2.4も含めてもうすでに今年の9月でEOL(End of Life - https://wiki.openstack.org/wiki/Releases )を迎えてしまっています。つい1年ちょっと前にGrizzlyやFolsomを触っていたかと思うと月日の経つのは早い、特にオープンソースのコミュニティの時間の速度はあっという間だなと思います。実際のシステムを導入したり運用する上ではコミュニティのペースにサイクルを合わせて考える必要を強く感じますね。
 
-このあいだのParis SummitでNeutronのJunoの前後含めここ2年ほどの変化についてのセッションがありましたのでここで紹介したいと思います。
+> [OpenStack Advent Calendar（2枚目）](http://www.adventar.org/calendars/602) 2014/12/19 分、私です。
+
+
+このあいだのParis SummitでNeutronのJunoの前後含めここ2年ほどの変化についての興味深いセッションがありましたのでここで紹介したいと思います。
 
 
 ***
@@ -11,7 +14,7 @@ _A tour of scalability and reliability improvements from Havana to Juno Salvator
 https://www.openstack.org/summit/openstack-paris-summit-2014/session-videos/presentation/can-you-trust-neutron-a-tour-of-scalability-and-reliability-improvements-from-havana-to-juno
 ***
 
-HavanaからJunoへの変化を見るために、テスト用のシングル構成のOpenStack環境を準備して、インスタンスのブート時の条件を変えてL2エージェントの性能を測定するという方法を取っています。この約1年間に1672回のコミットと、147,765行の追加（と−70127の削除）、がなされていますので、その結果スケーラビリティと信頼性がどうなったか数値化してみるということですね。
+HavanaからJunoへの変化を見るために、テスト用のシングル構成のOpenStack環境を準備して、インスタンスのブート時の条件を変えてL2エージェントの性能を測定するという方法を取っています。この約1年間に1672回のコミットと、147,765行の追加（と70127の削除）がなされていますので、その結果スケーラビリティと信頼性がどうなったか数値化してみたということですね。
 
 具体的には1〜20サーバを作成して、L2エージェント処理の待ち時間、インタフェースが統合ブリッジに接続するまでの時間と、インタフェースがUpになりVIFがnovaにアタッチされpingの疎通が図れるまでの時間などでインスタンスとポートという観点で確認しています。
 
@@ -31,7 +34,7 @@ HavanaからJunoへの変化を見るために、テスト用のシングル構�
 
 下記以降のグラフでは赤がHavana、青がJunoを示しています。
 
-_t_upの違い_
+* _t_upの違い_
 [![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-t_up.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 100VMを起動するような場合には、Havana、Junoでは10インタフェースぐらいまでは問題無いですが、より集約度をあげてそれ以上に増加すると割合的により高い負荷が伸びていってしまってます。これに対してJunoではまっすぐに比例する直線的な傾向を示しています。t_allocate_netについてもJunoでかなり安定感が増しています（元の[スライド](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)または[セッション](https://www.openstack.org/summit/openstack-paris-summit-2014/session-videos/presentation/can-you-trust-neutron-a-tour-of-scalability-and-reliability-improvements-from-havana-to-juno)を参照ください）。
@@ -46,7 +49,7 @@ _t_upの違い_
 
 原因はこれだけではないですが、実はHavana以前ではインスタンスのブート失敗率が結構高かったという結果が如実に表れてます。
 
-_スケーラビリティと信頼性の一例を示す結果_
+* _スケーラビリティと信頼性の一例を示す結果_
 [![](https://github.com/mizumoto-da/openstack/wiki/images/neutron-ctn-vmfailure.png)](http://www.slideshare.net/salv_orlando/can-you-trust-neutron)  
 
 Junoがリリースされた今となっては、裏を返して信頼性が高まったといえるでしょうか。
@@ -68,14 +71,19 @@ Junoがリリースされた今となっては、裏を返して信頼性が高�
 
 ### 今後のNeutronのスケーラビリティと信頼性の改善
 
-運用上はハイパーバイザー間のネットワークやプラグインに特定の問題、さらには管理や運用も絡んでくるので個別のコンポーネントや主要コンポーネント間のやりとりひとつとっても課題は尽きないですね。その他REST APIやメッセージキューのワーカーを複数化したり、IPAMモジュールのIPアドレスのリサイクル化を進めたりトランザクション中の不要なロッククエリを取り除いたりといったエンハンスも行われていきます。
+運用上はハイパーバイザー間のネットワークやプラグインに特定の問題、さらには管理や運用も絡んでくるので個別のコンポーネントや主要コンポーネント間のやりとりひとつとっても課題は尽きないですね。
+これ以外にもREST APIやメッセージキューのワーカーを複数化したり、IPAMモジュールのIPアドレスのリサイクル化を進めたりトランザクション中の不要なロッククエリを取り除いたりといったエンハンスも行われていきます。
 
-興味深い内容としては、L2 OVSエージェントは定期的に統合ブリッジに接続したVIFの情報を取得するのですが、現在のライブラリはovs-vsctlなどのovsコマンドを利用する形式になっています。外部にコントローラや一元的な管理機構を搭載したようなハイエンドのNeutronプラグインではOVSDBのチャネルを利用して外部から直接スイッチのOVSDBを操作する方法が一般的です。これに少し近い形でローカルのOVSエージェントがOVSDBに直接アクセスモニターを使って取得するように改善(おそらく https://blueprints.launchpad.net/neutron/+spec/vsctl-to-ovsdb )されていくことになりそうです。Neutronが扱うインスタンスのNICは信頼性向上のためにはモニタリングと冗長性の仕組みが改善されていく必要がありますので、スケーラブルな監視が搭載されていくのは望ましい方向性ですね。例えばML2プラグインでもOVSDBにpollingしながらネットワーク情報を取得していくようになればOpenStack全体の安定性に貢献できそうです。
+興味深い内容としては、L2 OVSエージェントは定期的に統合ブリッジに接続したVIFの情報を取得するのですが、現在のライブラリはovs-vsctlなどのovsコマンドを利用する形式になっています。外部にコントローラや一元的な管理機構を搭載したようなハイエンドのNeutronプラグインではOVSDBのチャネルを利用して外部から直接スイッチのOVSDBを操作する方法が一般的です。
+
+これに少し近い形でローカルのOVSエージェントがOVSDBに直接アクセスモニターを使って取得するように改善(おそらく https://blueprints.launchpad.net/neutron/+spec/vsctl-to-ovsdb )されていくことになりそうです。
+
+Neutronが扱うインスタンスのNICは信頼性向上のためにはモニタリングと冗長性の仕組みが改善されていく必要がありますので、スケーラブルな監視が搭載されていくのは望ましい方向性ですね。例えばML2プラグインでもOVSDBにpollingしながらネットワーク情報を取得していくようになればOpenStack全体の安定性に貢献できそうです。
 
 
 ### まとめ
 
-ネットワークが有効にならなければインスタンスも利用できないわけでNovaからみるとこれまで色々とやり玉に挙がることも多かったNeutronがらみの処理の遅延や失敗などの問題について、解消されるケースが増えてきたと思います。ML2ではプラグインそのものの動作と各ドライバーやエージェントの連係動作が複雑化する傾向にあるので、こうした点も含めて注意が必要ですね。
+ネットワークが有効にならなければインスタンスもほぼ利用できないわけでNovaからみるとこれまで色々とやり玉に挙がることも多かったNeutronがらみの処理の遅延や失敗などの問題について、解消されるケースが増えてきたと思います。ML2ではプラグインそのものの動作と各ドライバーやエージェントの連係動作が複雑化する傾向にあるので、こうした点も含めて注意が必要ですね。
 
 Folsomはまだ動力としてはペダルを漕いでいる状態だったが、Grizzlyでエンジンを、Havanaで３輪の自動車、Icehouse徐々に車として走り出せるようになってきて、Junoはトヨタカムリぐらいの信頼性（スピードとか見た目のカッコよさを追求しなければ）というぐらいに到達した、ということですね。
 
@@ -85,5 +93,7 @@ Folsomはまだ動力としてはペダルを漕いでいる状態だったが�
 ****
 
 #### PR
-そんなSalvatoreとAaronにも大いに協力してもらった、OpenStack Neutronの歴史は[こちら](https://github.com/mizumoto-da/openstack/wiki#neutron)の6章が詳しいです。    
+そんなSalvatoreとAaronにも大いに協力してもらった、OpenStack Neutronの詳細とその歴史は[こちら](https://github.com/mizumoto-da/openstack/wiki#neutron)の6章が詳しいです。
+
+    
     
