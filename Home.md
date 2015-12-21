@@ -1,5 +1,14 @@
 [以前のブログはこちら](http://mizumoto-da.github.io) です。
 
+Photon with Neutron
+----
+コンテナ環境のデプロイは[こちら](http://git.io/vEmLV)です。
+
+
+Congress
+----
+Congressのインストール手順は[こちら](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congress-Install---DevStack)です。
+
 
 Neutron
 ----
@@ -26,8 +35,6 @@ VMware NSXと銘打ってますので基本的には製品の解説本ですが�
 
 [![](https://github.com/mizumoto-da/openstack/wiki/images/vmware-nsx-bookS.jpg)](http://www.amazon.co.jp/dp/4844337114)    
 
-Congress
-----
-Congressのインストール手順は[こちら](https://github.com/mizumoto-da/openstack/wiki/OpenStack-Congress-Install---DevStack)
+
 
 <a href="#start-of-content">Back to Top</a>
