@@ -1,7 +1,5 @@
-<!--
 OpenStackにコンテナの実行環境をネットワークごとデプロイする
 ======================
-//-->
 <!--
 [OpenStack Advent Calendar](http://www.adventar.org/calendars/569) 20 分です。
 //-->
