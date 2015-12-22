@@ -5,24 +5,27 @@
  > [OpenStack Advent Calendar 2015 ](http://www.adventar.org/calendars/968) 12/22 分です。
 
 
-Heatのテンプレートを使ってあらかじめアップロード済みのコンテナ用のイメージをインスタンスを起動し、必要なL2/L3ネットワークを構成、相互に接続します。コンテナのインスタンスを外部からアクセスさせるためのNAT（Floating IP）とセキュリティグループを適用します。コンテナを使用することでインスタンスの構成がより開発者にとって使いやすいものとなるはずです。
+Heatのテンプレートを使ってあらかじめアップロード済みのコンテナ用のイメージをインスタンスを起動し、必要なL2/L3ネットワークを構成、相互に接続します。コンテナのインスタンスを外部からアクセスさせるためのNAT（Floating IP）とセキュリティグループを適用します。
 
 
 参考) Heat Orchestration Template (HOT) Guide
 http://docs.openstack.org/developer/heat/template_guide/hot_guide.html
 
+コンテナを使用することでインスタンスの構成がより開発者にとって使いやすいものとなるはずです。
+
+
 
 ### Heatテンプレートの概要
 Heatはテンプレートファイルを使ってスタックと呼ばれるリソースの集合体を起動します。テンプレートは環境に合わせてカスタマイズ可能な形式で記述可能です。まとめると下記のような仕組みです。
 
-- テンプレートから起動したものをStackと呼びます。これはイメージに対するインスタンスと考えればわかりやすいでしょう
+- テンプレートから起動したものをスタックと呼びます。これはイメージに対するインスタンスと考えればわかりやすいでしょう
 - テンプレートのフォーマットとしては、JSONとYAMLフォーマットがあります。OpenStackユーザにとってはYAMLの方がおなじみで、可読性が高いといえますね
 - AWS CloudFormationテンプレートのサポート - Heatのサービス上でCloudFormationのJSONをYAMLに変換します
 
 
 ### サマリ
-今回は、Nova、Neutronでコンテナを動作させる環境を構成します。参考にしたYAML(photon-sample)は[こちら]です(https://github.com/nvpnathan/heat/blob/master/photon-sample.yaml)
-
+今回は、Nova、Neutronでコンテナを動作させる環境を構成します。参考にしたYAML(photon-sample)は[こちら](https://github.com/nvpnathan/heat/blob/master/photon-sample.yaml)です。
+![stack-photon-template-diagram](https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-template-diagram.png "テンプレート構成図" | width=400)
 
 
 
@@ -61,6 +64,7 @@ parameters:
 
 上記のパラメータはコンテナのデプロイ時のパラメータとして利用します。イメージはあらかじめGlanceに他の環境で仮想マシン化したものをOVF形式でエクスポートしておき、そのイメージ名をパラメータとして指定します。
 
+![stack-launch-yaml-heat-template](https://github.com/mizumoto-da/openstack/wiki/images/stack-launch-yaml-heat-template.png "テンプレート" | width=400)
 
 
 ### デプロイするコンテナのイメージをどうするか ###
@@ -167,12 +171,12 @@ resources:
         - { get_resource: container_security_group }
 ```
 
-さて、ようやくですがインスタンスのプロビジョニングを行います。その前に、コンテナの操作についてですが、通常リプジトリから入手したnginx Dockerイメージを起動するには下記のコマンドを使用してインスタンスのポート80で起動します。サンプルのWebコンテンツを返します。
+さて、ようやくですがインスタンスのプロビジョニングを行います。その前に、コンテナの操作についてですが、リポジトリから入手したnginx Dockerコンテナを起動するには下記のコマンドを使用してインスタンスのポート80で起動します。サンプルのWebコンテンツを返します。
 ```
 docker run -d -p 80:80 vmwarecna/nginx
 ```
 
-dockerの操作を自動化しますが、ここではコンテナインスタンス起動時のテンプレートのパラメータとして上記のコマンドを挿入します。
+デプロイ時には上記dockerの操作を自動化しますが、ここではコンテナインスタンス起動時のテンプレートのパラメータとして上記のコマンドを挿入します。
 
 ```yaml
   # Provision instance
@@ -211,6 +215,7 @@ outputs:
     value: { get_attr: [ container0_floating_ip, floating_ip_address ] }
 ```
 
+
 ### テンプレートの動作確認
 では実際に投入されたテンプレートのステータスが作成完了しているかどうか確認してみます。
 ```
@@ -222,7 +227,7 @@ $ heat stack-list
 +--------------------------------------+----------------+-----------------+----------------------+
 ```
 
-うまくいっているようですね。外部接続に必要なフローティングIPの割り当てを含む実行結果は出力（output）として表示されます。
+うまくいっているようですね。外部接続に必要なFloating IPの割り当てを含む実行結果は出力（output）として表示されます。
 ```
 $ heat stack-show photon-sample1
 +-----------------------+-----------------------------------------------------------------------------------------------------------------------------------+
@@ -324,6 +329,11 @@ root@photon-container0 [ ~ ]# docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                         NAMES
 48a3fb036201        vmwarecna/nginx     "nginx -g 'daemon off"   17 minutes ago      Up 17 minutes       0.0.0.0:80->80/tcp, 443/tcp   goofy_nobel
 ```
+
+外部側からnginxにアクセスできることを確認しました。
+
+![stack-photon-nginx-gettingstart](https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-nginx-gettingstart.png "テンプレート" | width=400)
+
 
 場合によっては単一のDocker Machineだけでなく複数ホストを含むようなコンテナ管理システムも必要になると思います。界隈ではdocker networkingへの機能追加やネットワークプラグインなどの動向、またコンテナ管理フレームワークMagnumが活発になっています。例えばKubenetesのクラスタを構成するには、Magnumを利用したセットアップが考えられます（が、またの機会にできればと）。いずれの場合もHeatを使ってNeutronネットワークを操作し、インスタンス内のコンテナのVIFやNeutronポートをうまくバインドし、オンデマンドでリソース間を接続するようになるはずです。
     
