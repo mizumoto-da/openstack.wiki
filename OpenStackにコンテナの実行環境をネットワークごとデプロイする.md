@@ -24,8 +24,9 @@ Heatはテンプレートファイルを使ってスタックと呼ばれるリ�
 
 
 ### サマリ
-今回は、Nova、Neutronでコンテナを動作させる環境を構成します。参考にしたYAML(photon-sample)は[こちら](https://github.com/nvpnathan/heat/blob/master/photon-sample.yaml)です。
-<img src=https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-template-diagram.png width=400>
+今回は、Nova、Neutronでコンテナを動作させる環境を構成します。参考にしたHeatテンプレートのYAML(photon-sample)は[こちら](https://github.com/nvpnathan/heat/blob/master/photon-sample.yaml)です。
+
+[<img src=https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-template-diagram.png width=400>](https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-template-diagram.png)
 
 
 
@@ -64,7 +65,7 @@ parameters:
 
 上記のパラメータはコンテナのデプロイ時のパラメータとして利用します。イメージはあらかじめGlanceに他の環境で仮想マシン化したものをOVF形式でエクスポートしておき、そのイメージ名をパラメータとして指定します。
 
-<img src=https://github.com/mizumoto-da/openstack/wiki/images/stack-launch-yaml-heat-template.png width=400>
+[<img src=https://github.com/mizumoto-da/openstack/wiki/images/stack-launch-yaml-heat-template.png width=400>](https://github.com/mizumoto-da/openstack/wiki/images/stack-launch-yaml-heat-template.png)
 
 
 ### デプロイするコンテナのイメージをどうするか ###
@@ -332,7 +333,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 
 外部側からnginxにアクセスできることを確認しました。
 
-<img src=https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-nginx-gettingstart.png width=400>
+[<img src=https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-nginx-gettingstart.png width=400>](https://github.com/mizumoto-da/openstack/wiki/images/stack-photon-nginx-gettingstart.png)
 
 
 場合によっては単一のDocker Machineだけでなく複数ホストを含むようなコンテナ管理システムも必要になると思います。界隈ではdocker networkingへの機能追加やネットワークプラグインなどの動向、またコンテナ管理フレームワークMagnumが活発になっています。例えばKubenetesのクラスタを構成するには、Magnumを利用したセットアップが考えられます（が、またの機会にできればと）。いずれの場合もHeatを使ってNeutronネットワークを操作し、インスタンス内のコンテナのVIFやNeutronポートをうまくバインドし、オンデマンドでリソース間を接続するようになるはずです。
